@@ -1,0 +1,137 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Neo Brutalism Base Styles */
+* {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10' fill='black' stroke='white' stroke-width='2'/%3E%3C/svg%3E") 12 12, auto;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #ffffff;
+    background-image: 
+        linear-gradient(90deg, #e5e5e5 1px, transparent 1px),
+        linear-gradient(#e5e5e5 1px, transparent 1px);
+    background-size: 40px 40px;
+}
+
+@layer components {
+    .brutal-card {
+        @apply bg-white border-4 border-black transition-all duration-200;
+        box-shadow: 8px 8px 0px 0px black;
+    }
+    
+    .brutal-card:hover {
+        transform: translate(-4px, -4px);
+        box-shadow: 12px 12px 0px 0px black;
+    }
+    
+    .brutal-btn {
+        @apply bg-white border-4 border-black font-bold transition-all duration-100;
+        box-shadow: 4px 4px 0px 0px black;
+    }
+    
+    .brutal-btn:hover {
+        transform: translate(-2px, -2px);
+        box-shadow: 6px 6px 0px 0px black;
+    }
+    
+    .brutal-btn:active {
+        transform: translate(2px, 2px);
+        box-shadow: 2px 2px 0px 0px black;
+    }
+    
+    .brutal-btn-black {
+        @apply bg-black text-white border-4 border-black;
+        box-shadow: 4px 4px 0px 0px #666;
+    }
+    
+    .brutal-btn-black:hover {
+        box-shadow: 6px 6px 0px 0px #666;
+    }
+}
+
+/* Glitch Effect */
+.glitch {
+    position: relative;
+}
+
+.glitch::before,
+.glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.glitch::before {
+    animation: glitch-1 0.3s infinite linear alternate-reverse;
+    clip-path: polygon(0 0, 100% 0, 100% 35%, 0 35%);
+}
+
+.glitch::after {
+    animation: glitch-2 0.3s infinite linear alternate-reverse;
+    clip-path: polygon(0 65%, 100% 65%, 100% 100%, 0 100%);
+}
+
+@keyframes glitch-1 {
+    0% { transform: translateX(-2px); }
+    100% { transform: translateX(2px); }
+}
+
+@keyframes glitch-2 {
+    0% { transform: translateX(2px); }
+    100% { transform: translateX(-2px); }
+}
+
+/* Stagger Animations */
+.stagger-1 { animation-delay: 0.1s; }
+.stagger-2 { animation-delay: 0.2s; }
+.stagger-3 { animation-delay: 0.3s; }
+.stagger-4 { animation-delay: 0.4s; }
+.stagger-5 { animation-delay: 0.5s; }
+.stagger-6 { animation-delay: 0.6s; }
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+    width: 16px;
+}
+
+::-webkit-scrollbar-track {
+    background: white;
+    border-left: 4px solid black;
+}
+
+::-webkit-scrollbar-thumb {
+    background: black;
+    border: 2px solid white;
+}
+
+/* Text Selection */
+::selection {
+    background: black;
+    color: white;
+}
+
+/* Marquee */
+.marquee-container {
+    overflow: hidden;
+}
+
+.marquee-content {
+    display: flex;
+    animation: marquee 20s linear infinite;
+}
+
+@keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
